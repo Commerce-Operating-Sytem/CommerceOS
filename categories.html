@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Categories</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles/layout.css">
+
+<link rel="stylesheet" href="styles/utility.css">
+
+<link rel="stylesheet" href="styles/categories.css">
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<link
+    rel="icon"
+    href="https://eynhjfvcjjkhvtvanjjs.supabase.co/storage/v1/object/public/logo-images/JVAL.jpg">
+
+<script src="app/supabase.js"></script>
+
+<script src="app/layout.js"></script>
+
+<script src="app/utility.js"></script>
+
+<script src="app/crud.js"></script>
+
+<script defer src="app/categories.js"></script>
+
+</head>
+
+<body>
+
+<div id="layout-container"></div>
+
+<!-- ================= MAIN ================= -->
+
+<div class="main">
+
+    <!-- Header -->
+
+    <header>
+
+        <div class="left">
+
+            <button id="menuBtn">
+                ☰
+            </button>
+
+            <div>
+
+                <h2>Categories</h2>
+
+                <small>Organize your products into collections.</small>
+
+            </div>
+
+        </div>
+
+        <div class="right">
+
+            <button
+                class="gold-btn"
+                id="addCategoryBtn">
+
+                <i data-lucide="plus"></i>
+
+                <span>Add Category</span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- Statistics -->
+
+    <section class="stats">
+
+        <div class="card">
+
+            <h4>Total Categories</h4>
+
+            <h2 id="totalCategories">0</h2>
+
+        </div>
+
+        <div class="card">
+
+            <h4>Active Categories</h4>
+
+            <h2 id="activeCategories">0</h2>
+
+        </div>
+
+        <div class="card">
+
+            <h4>Inactive Categories</h4>
+
+            <h2 id="inactiveCategories">0</h2>
+
+        </div>
+
+    </section>
+
+    <!-- Toolbar -->
+
+    <section class="toolbar">
+
+        <div class="search-box">
+
+            <i data-lucide="search"></i>
+
+            <input
+                type="search"
+                id="searchCategory"
+                placeholder="Search categories...">
+
+        </div>
+
+    </section>
+
+    <!-- Categories Table -->
+
+    <section class="table-card">
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>Image</th>
+
+                    <th>Name</th>
+
+                    <th>Description</th>
+
+                    <th>Products</th>
+
+                    <th>Status</th>
+
+                    <th>Created</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="categoriesTable">
+
+                <!-- Loaded by JavaScript -->
+
+            </tbody>
+
+        </table>
+
+        <!-- Empty State -->
+
+        <div
+            class="empty-state"
+            id="emptyState"
+            style="display:none;">
+
+            <i data-lucide="folder-open"></i>
+
+            <h3>No Categories Found</h3>
+
+            <p>
+                Create your first category to organize your products.
+            </p>
+
+            <button
+                class="gold-btn"
+                id="emptyAddBtn">
+
+                <i data-lucide="plus"></i>
+
+                <span>Add Category</span>
+
+            </button>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- ================= CATEGORY MODAL ================= -->
+
+<div
+    class="modal"
+    id="categoryModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+
+                Add Category
+
+            </h2>
+
+            <button
+                type="button"
+                id="closeModal">
+
+                ✕
+
+            </button>
+
+        </div>
+
+        <form id="categoryForm">
+
+            <input
+                type="hidden"
+                id="categoryId">
+
+<!-- Image -->
+
+<div class="form-group">
+
+    <label>
+
+        Category Image
+
+    </label>
+
+    <div class="image-picker-wrapper">
+
+        <div class="relative">
+
+            <div
+
+                id="categoryImageTrigger"
+
+                class="image-upload-container cursor-pointer">
+
+                <div
+
+                    id="placeholder-category"
+
+                    class="image-placeholder">
+
+                    <i
+
+                        data-lucide="image">
+
+                    </i>
+
+                    <span>
+
+                        CATEGORY IMAGE
+
+                    </span>
+
+                </div>
+
+                <img
+
+                    id="preview-category"
+
+                    class="hidden"
+
+                    alt="Category Preview">
+
+            </div>
+
+            <button
+
+                type="button"
+
+                id="categoryCameraBtn"
+
+                class="camera-btn">
+
+                <i
+
+                    data-lucide="camera">
+
+                </i>
+
+            </button>
+
+        </div>
+
+    </div>
+
+    <input
+
+        type="file"
+
+        id="categoryImage"
+
+        accept="image/*"
+
+        class="hidden">
+
+    <input
+
+        type="file"
+
+        id="categoryCameraInput"
+
+        accept="image/*"
+
+        capture="environment"
+
+        class="hidden">
+
+</div>
+
+            <!-- Category Name -->
+
+            <div class="form-group">
+
+                <label for="categoryName">
+
+                    Category Name
+
+                </label>
+
+                <input
+                    type="text"
+                    id="categoryName"
+                    placeholder="e.g School Bags"
+                    required>
+
+            </div>
+
+            <!-- Description -->
+
+            <div class="form-group">
+
+                <label for="categoryDescription">
+
+                    Description
+
+                </label>
+
+                <textarea
+                    id="categoryDescription"
+                    rows="4"
+                    placeholder="Brief description about this category..."></textarea>
+
+            </div>
+
+            <!-- Status -->
+
+            <div class="form-group">
+
+                <label for="categoryStatus">
+
+                    Status
+
+                </label>
+
+                <select id="categoryStatus">
+
+                    <option value="true">
+                        Publish
+                    </option>
+
+                    <option value="false">
+                        Draft
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- Footer -->
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="cancel-btn"
+                    id="cancelModal">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    type="submit"
+                    class="gold-btn"
+                    id="saveCategoryBtn">
+
+                    Save Category
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

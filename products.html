@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<title>Products</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles/layout.css">
+
+<link rel="stylesheet" href="styles/utility.css">
+
+<link
+    rel="stylesheet"
+    href="styles/products.css">
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<link
+    rel="icon"
+    href="https://eynhjfvcjjkhvtvanjjs.supabase.co/storage/v1/object/public/logo-images/JVAL.jpg">
+
+<script src="app/supabase.js"></script>
+
+<script src="app/layout.js"></script>
+
+<script src="app/utility.js"></script>
+
+<script src="app/crud.js"></script>
+
+<script defer src="app/products.js"></script>
+
+</head>
+
+<body>
+
+<div id="layout-container"></div>
+
+<main class="main">
+
+    <!-- ================= HEADER ================= -->
+
+    <header>
+
+        <div class="left">
+
+            <button id="menuBtn">
+                ☰
+            </button>
+
+            <div>
+
+                <h2>Products</h2>
+
+                <small>
+                    Manage your store inventory
+                </small>
+
+            </div>
+
+        </div>
+
+        <div class="right">
+
+            <button
+                id="addProductBtn"
+                class="gold-btn">
+
+                <i data-lucide="plus"></i>
+
+                Add Product
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <!-- ================= STATS ================= -->
+
+<section class="stats">
+
+    <div class="card">
+
+        <h4>Total Products</h4>
+
+        <h2 id="totalProducts">0</h2>
+
+    </div>
+
+    <div class="card">
+
+        <h4>Available Units</h4>
+
+        <h2 id="inStockProducts">0</h2>
+
+    </div>
+
+    <div class="card">
+
+        <h4>Out of Stock</h4>
+
+        <h2 id="outStockProducts">0</h2>
+
+    </div>
+
+</section>
+
+<!-- ================= FILTERS ================= -->
+
+<section class="toolbar">
+
+    <div class="search-box">
+
+        <i data-lucide="search"></i>
+
+        <input
+            id="searchProduct"
+            type="search"
+            placeholder="Search products...">
+
+    </div>
+
+    <div class="toolbar-actions">
+
+        <select id="categoryFilter">
+
+            <option value="">
+                All Categories
+            </option>
+
+        </select>
+
+        <select id="statusFilter">
+
+            <option value="">
+                All Products
+            </option>
+
+            <option value="active">
+                Published
+            </option>
+
+            <option value="draft">
+                Drafts
+            </option>
+
+        </select>
+
+        <button
+            id="refreshProducts"
+            class="gold-btn">
+
+            <i data-lucide="refresh-cw"></i>
+
+            Refresh
+
+        </button>
+
+    </div>
+
+</section>
+
+    <!-- ================= PRODUCTS ================= -->
+
+    <section
+        id="productsGrid"
+        class="products-grid">
+
+    </section>
+
+    <!-- ================= EMPTY ================= -->
+
+    <div
+        id="emptyState"
+        class="empty-state">
+
+        <i data-lucide="package-search"></i>
+
+        <h3>No Products Yet</h3>
+
+        <p>
+
+            Start building your inventory by adding your first product.
+
+        </p>
+
+        <button
+            id="emptyAddBtn"
+            class="gold-btn">
+
+            <i data-lucide="plus"></i>
+
+            Add Product
+
+        </button>
+
+    </div>
+
+</main>
+
+<!-- ================= PRODUCT MODAL ================= -->
+
+<div
+    id="productModal"
+    class="modal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+
+                Add Product
+
+            </h2>
+
+            <button
+                id="closeModal"
+                type="button">
+
+                ✕
+
+            </button>
+
+        </div>
+
+        <form id="productForm">
+
+            <input
+                id="productId"
+                type="hidden">
+
+<!-- ================= PRODUCT IMAGES ================= -->
+
+<div class="form-group">
+
+    <label>
+
+        Product Images
+
+    </label>
+
+    <div class="image-picker-wrapper">
+
+        <div class="relative">
+
+            <div
+                id="productImageTrigger"
+                class="image-upload-container cursor-pointer">
+
+                <div
+                    id="placeholder-product"
+                    class="image-placeholder">
+
+                    <i data-lucide="images"></i>
+
+                    <span>
+
+                        Tap to upload product images
+
+                    </span>
+
+                    <small>
+
+                        JPG, PNG or WEBP • Multiple images supported
+
+                    </small>
+
+                </div>
+
+            </div>
+
+            <button
+                id="productCameraBtn"
+                type="button"
+                class="camera-btn">
+
+                <i data-lucide="camera"></i>
+
+            </button>
+
+        </div>
+
+        <!-- Gallery Preview -->
+
+        <div
+            id="productPreviewGallery"
+            class="preview-gallery">
+
+        </div>
+
+    </div>
+
+    <input
+        id="productImages"
+        type="file"
+        accept="image/*"
+        multiple
+        class="hidden">
+
+    <input
+        id="productCameraInput"
+        type="file"
+        accept="image/*"
+        capture="environment"
+        multiple
+        class="hidden">
+
+</div>
+
+            <!-- ================= NAME ================= -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Product Name
+
+                </label>
+
+                <input
+                    id="productName"
+                    type="text"
+                    required>
+
+            </div>
+
+            <!-- ================= CATEGORY ================= -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Category
+
+                </label>
+
+                <select
+                    id="productCategory"
+                    required>
+
+                    <option value="">
+
+                        Select Category
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- ================= DESCRIPTION ================= -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Description
+
+                </label>
+
+                <textarea
+                    id="productDescription"
+                    rows="4"></textarea>
+
+            </div>
+
+            <!-- ================= PRICE ================= -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Selling Price (₦)
+
+                </label>
+
+                <input
+                    id="productPrice"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    required>
+
+            </div>
+
+            <!-- ================= QUANTITY ================= -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Quantity
+
+                </label>
+
+                <input
+                    id="productStock"
+                    type="number"
+                    min="0"
+                    value="0">
+
+            </div>
+
+<!-- ================= VISIBILITY ================= -->
+
+<div class="form-group">
+
+    <label>
+
+        Publish Product
+
+    </label>
+
+    <div class="switch-wrapper">
+
+        <label class="switch">
+
+            <input
+                id="productActive"
+                type="checkbox">
+
+            <span class="slider"></span>
+
+        </label>
+
+        <div class="switch-content">
+
+            <span id="productStateText">
+
+                Draft
+
+            </span>
+
+            <small>
+
+                Draft products are hidden until published.
+
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+            <!-- ================= FOOTER ================= -->
+
+            <div class="modal-footer">
+
+                <button
+                    id="cancelModal"
+                    type="button"
+                    class="cancel-btn">
+
+                    Cancel
+
+                </button>
+
+<button
+    id="saveProductBtn"
+    type="submit"
+    class="gold-btn">
+
+    Save Draft
+
+</button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- ================= IMAGE PREVIEW ================= -->
+
+<div
+    id="productImageModal"
+    class="modal">
+
+    <div class="image-viewer">
+
+        <button
+            type="button"
+            class="image-close"
+            onclick="closeProductImage()">
+
+            ✕
+
+        </button>
+
+        <img
+            id="productImagePreview"
+            src=""
+            alt="Product Image">
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

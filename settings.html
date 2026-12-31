@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Settings</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles/layout.css">
+
+<link rel="stylesheet" href="styles/utility.css">
+
+<link rel="stylesheet" href="styles/settings.css">
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<link
+    rel="icon"
+    href="https://eynhjfvcjjkhvtvanjjs.supabase.co/storage/v1/object/public/logo-images/JVAL.jpg">
+
+<script src="app/supabase.js"></script>
+
+<script src="app/layout.js"></script>
+
+<script src="app/utility.js"></script>
+
+<script src="app/crud.js"></script>
+
+<script defer src="app/settings.js"></script>
+
+</head>
+
+<body>
+
+<div id="layout-container"></div>
+
+<!-- =========================================
+SETTINGS PAGE
+========================================= -->
+
+<main class="main-content">
+
+    <div class="settings-page">
+
+        <!-- ================= HEADER ================= -->
+
+<section class="page-header">
+
+    <div class="left">
+
+        <button id="menuBtn">
+            ☰
+        </button>
+
+        <div>
+
+            <h1>Business Settings</h1>
+
+            <p>
+                Manage your business profile, contact information and preferences.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="right">
+
+        <button
+            id="saveSettingsBtn"
+            class="gold-btn">
+
+            <i data-lucide="save"></i>
+
+            <span>Save Changes</span>
+
+        </button>
+
+    </div>
+
+</section>
+
+        <!-- ================= FORM ================= -->
+
+        <form id="businessSettingsForm">
+
+            <!-- ================= LOGO ================= -->
+
+            <section class="settings-card">
+
+                <h2>Business Logo</h2>
+
+                <div class="logo-section">
+
+                    <div class="logo-preview">
+
+                        <img
+                            id="businessLogoPreview"
+                            src=""
+                            alt="Business Logo">
+
+                        <div
+                            id="logoPlaceholder"
+                            class="logo-placeholder">
+
+                            <i data-lucide="image"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="logo-actions">
+
+                        <input
+                            type="file"
+                            id="businessLogo"
+                            accept="image/*"
+                            hidden>
+
+                        <button
+                            type="button"
+                            id="uploadLogoBtn"
+                            class="gold-btn">
+
+                            <i data-lucide="upload"></i>
+
+                            Upload Logo
+
+                        </button>
+
+                        <button
+                            type="button"
+                            id="removeLogoBtn"
+                            class="outline-btn">
+
+                            <i data-lucide="trash-2"></i>
+
+                            Remove Logo
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================= BUSINESS ================= -->
+
+            <section class="settings-card">
+
+                <h2>Business Information</h2>
+
+                <div class="settings-grid">
+
+                    <div class="form-group">
+
+                        <label for="businessName">Business Name</label>
+
+                        <input
+                            type="text"
+                            id="businessName"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="businessTagline">Tagline</label>
+
+                        <input
+                            type="text"
+                            id="businessTagline">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="businessCode">Business Code</label>
+
+                        <input
+                            type="text"
+                            id="businessCode"
+                            readonly>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="businessId">Business ID</label>
+
+                        <input
+                            type="text"
+                            id="businessId"
+                            readonly>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================= CONTACT ================= -->
+
+            <section class="settings-card">
+
+                <h2>Contact Information</h2>
+
+                <div class="settings-grid">
+
+                    <div class="form-group">
+
+                        <label for="businessEmail">Email</label>
+
+                        <input
+                            type="email"
+                            id="businessEmail">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="businessPhone">Phone Number</label>
+
+                        <input
+                            type="tel"
+                            id="businessPhone">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="businessWhatsapp">WhatsApp</label>
+
+                        <input
+                            type="tel"
+                            id="businessWhatsapp">
+
+                    </div>
+
+                    <div class="form-group full-width">
+
+                        <label for="businessAddress">Business Address</label>
+
+                        <textarea
+                            id="businessAddress"
+                            rows="3"></textarea>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================= PREFERENCES ================= -->
+
+            <section class="settings-card">
+
+                <h2>Business Preferences</h2>
+
+                <div class="settings-grid">
+
+                    <div class="form-group">
+
+                        <label for="businessCurrency">Currency</label>
+
+                        <select id="businessCurrency">
+
+                            <option value="NGN">Nigerian Naira (₦)</option>
+                            <option value="USD">US Dollar ($)</option>
+                            <option value="GBP">British Pound (£)</option>
+                            <option value="EUR">Euro (€)</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="businessHours">Business Hours</label>
+
+                        <input
+                            type="text"
+                            id="businessHours"
+                            placeholder="Mon - Fri, 8:00 AM - 5:00 PM">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================= SOCIAL MEDIA ================= -->
+
+            <section class="settings-card">
+
+                <h2>Social Media</h2>
+
+                <div class="settings-grid">
+
+                    <div class="form-group">
+
+                        <label for="facebook">Facebook</label>
+
+                        <input
+                            type="url"
+                            id="facebook">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="tiktok">TikTok</label>
+
+                        <input
+                            type="url"
+                            id="tiktok">
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="pinterest">Pinterest</label>
+
+                        <input
+                            type="url"
+                            id="pinterest">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- ================= SYSTEM ================= -->
+
+            <section class="settings-card">
+
+                <h2>System Information</h2>
+
+                <div class="settings-grid">
+
+                    <div class="form-group">
+
+                        <label for="createdAt">Created</label>
+
+                        <input
+                            type="text"
+                            id="createdAt"
+                            readonly>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="updatedAt">Last Updated</label>
+
+                        <input
+                            type="text"
+                            id="updatedAt"
+                            readonly>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

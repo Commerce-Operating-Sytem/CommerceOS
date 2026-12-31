@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+
+<title>Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles/layout.css">
+
+<link rel="stylesheet" href="styles/dashboard.css">
+
+<link
+    rel="icon"
+    href="https://eynhjfvcjjkhvtvanjjs.supabase.co/storage/v1/object/public/logo-images/JVAL.jpg">
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  
+<script src="app/supabase.js"></script>
+  
+<script src="app/layout.js"></script>
+  
+<script defer src="app/dashboard.js"></script>
+  
+</head>
+
+<body>
+
+<div id="layout-container"></div>
+
+<!-- Main -->
+
+<div class="main">
+
+<header>
+
+<div class="left">
+
+<button id="menuBtn">
+
+☰
+
+</button>
+
+<h2>
+
+Dashboard
+
+</h2>
+
+</div>
+
+<div class="right">
+
+<input
+type="search"
+placeholder="Search...">
+
+<div class="profile">
+
+Admin
+
+</div>
+
+</div>
+
+</header>
+
+<section class="welcome">
+
+<h1>
+
+Welcome back 👋
+
+</h1>
+
+<p>
+
+Manage your store and monitor today's activity.
+
+</p>
+
+</section>
+
+<section class="stats">
+
+<div class="card">
+
+<h4>Revenue Today</h4>
+
+<h2 id="todayRevenue">
+
+--
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h4>Revenue This Month</h4>
+
+<h2 id="monthRevenue">
+
+--
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h4>Orders Today</h4>
+
+<h2 id="todayOrders">
+
+--
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h4>Pending Orders</h4>
+
+<h2 id="pendingOrders">
+
+--
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h4>Products</h4>
+
+<h2 id="productsCount">
+
+--
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h4>Customers</h4>
+
+<h2 id="customersCount">
+
+--
+
+</h2>
+
+</div>
+
+<div class="card">
+
+<h4>Out Of Stock</h4>
+
+<h2 id="outOfStock">
+
+--
+
+</h2>
+
+</div>
+
+</section>
+
+<section class="chart-card">
+
+<h3>
+
+Sales Chart
+
+</h3>
+
+<div class="chart-placeholder">
+
+Chart will appear here
+
+</div>
+
+</section>
+
+<div class="grid">
+
+<section class="table-card">
+
+<div class="card-header">
+
+<h3>
+
+Recent Orders
+
+</h3>
+
+</div>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Customer</th>
+
+<th>Amount</th>
+
+<th>Status</th>
+
+</tr>
+
+</thead>
+
+<tbody id="ordersTable">
+
+<tr>
+
+<td colspan="4">
+
+No orders yet.
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+<div class="side-column">
+
+<section class="mini-card">
+
+<h3>
+
+Latest Customers
+
+</h3>
+
+<div id="latestCustomers">
+
+No customers yet.
+
+</div>
+
+</section>
+
+<section class="mini-card">
+
+<h3>
+
+Best Selling Products
+
+</h3>
+
+<div id="bestSelling">
+
+No sales yet.
+
+</div>
+
+</section>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+
+</html>

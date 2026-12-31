@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Discounts</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="styles/layout.css">
+
+<link rel="stylesheet" href="styles/utility.css">
+
+<link rel="stylesheet" href="styles/discounts.css">
+
+<script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+
+<link
+    rel="icon"
+    href="https://eynhjfvcjjkhvtvanjjs.supabase.co/storage/v1/object/public/logo-images/JVAL.jpg">
+
+<script src="app/supabase.js"></script>
+
+<script src="app/layout.js"></script>
+
+<script src="app/utility.js"></script>
+
+<script src="app/crud.js"></script>
+
+<script defer src="app/discounts.js"></script>
+
+</head>
+
+<body>
+
+<div id="layout-container"></div>
+
+<!-- ================= MAIN ================= -->
+
+<main class="main-content">
+
+    <!-- ================= PAGE HEADER ================= -->
+
+<section class="page-header">
+
+    <div class="left">
+
+        <button id="menuBtn">
+            ☰
+        </button>
+
+        <div>
+
+            <h1>Discounts</h1>
+
+            <p>
+                Create coupon codes, automatic discounts and promotional campaigns for your store.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="right">
+
+        <button
+            id="addDiscountBtn"
+            class="primary-btn">
+
+            <i data-lucide="plus"></i>
+
+            <span>Create Discount</span>
+
+        </button>
+
+    </div>
+
+</section>
+
+    <!-- ================= STATS ================= -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+
+            <i data-lucide="badge-percent"></i>
+
+            <div>
+
+                <h2 id="totalDiscounts">0</h2>
+
+                <p>Total Discounts</p>
+
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <i data-lucide="circle-check"></i>
+
+            <div>
+
+                <h2 id="activeDiscounts">0</h2>
+
+                <p>Active</p>
+
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <i data-lucide="clock-3"></i>
+
+            <div>
+
+                <h2 id="scheduledDiscounts">0</h2>
+
+                <p>Scheduled</p>
+
+            </div>
+
+        </div>
+
+        <div class="stat-card">
+
+            <i data-lucide="ticket-percent"></i>
+
+            <div>
+
+                <h2 id="couponUsage">0</h2>
+
+                <p>Total Redemptions</p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FILTERS ================= -->
+
+    <section class="toolbar">
+
+        <input
+            id="searchDiscount"
+            type="text"
+            placeholder="Search discount...">
+
+        <select id="discountTypeFilter">
+
+            <option value="">
+                All Types
+            </option>
+
+            <option value="automatic">
+                Automatic
+            </option>
+
+            <option value="coupon">
+                Coupon Code
+            </option>
+
+        </select>
+
+        <select id="statusFilter">
+
+            <option value="">
+                All Status
+            </option>
+
+            <option value="active">
+                Active
+            </option>
+
+            <option value="scheduled">
+                Scheduled
+            </option>
+
+            <option value="expired">
+                Expired
+            </option>
+
+            <option value="disabled">
+                Draft
+            </option>
+
+        </select>
+
+        <button
+            id="refreshDiscounts"
+            class="secondary-btn">
+
+            <i data-lucide="refresh-cw"></i>
+
+            Refresh
+
+        </button>
+
+    </section>
+
+    <!-- ================= DISCOUNTS ================= -->
+
+    <section
+        id="discountGrid"
+        class="discount-grid">
+
+    </section>
+
+    <!-- ================= EMPTY ================= -->
+
+    <div
+        id="emptyState"
+        class="empty-state">
+
+        <i data-lucide="badge-percent"></i>
+
+        <h3>No Discounts Yet</h3>
+
+        <p>
+
+            Create automatic promotions or coupon codes to increase sales.
+
+        </p>
+
+        <button
+            id="emptyAddBtn"
+            class="gold-btn">
+
+            <i data-lucide="plus"></i>
+
+            Create Discount
+
+        </button>
+
+    </div>
+
+</main>
+
+<!-- ================= CREATE / EDIT MODAL ================= -->
+
+<div
+    id="discountModal"
+    class="modal">
+
+    <div class="modal-content">
+
+        <!-- HEADER -->
+
+        <div class="modal-header">
+
+            <h2 id="modalTitle">
+
+                Create Discount
+
+            </h2>
+
+            <button
+                id="closeModal"
+                type="button">
+
+                <i data-lucide="x"></i>
+
+            </button>
+
+        </div>
+
+        <!-- FORM -->
+
+        <form id="discountForm">
+
+            <input
+                id="discountId"
+                type="hidden">
+
+            <!-- ================= TYPE ================= -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Discount Type
+
+                </label>
+
+                <div class="discount-type-picker">
+
+                    <label class="discount-option">
+
+                        <input
+                            type="radio"
+                            name="discountType"
+                            value="automatic"
+                            checked>
+
+                        <span>
+
+                            <i data-lucide="sparkles"></i>
+
+                            Automatic Discount
+
+                        </span>
+
+                    </label>
+
+                    <label class="discount-option">
+
+                        <input
+                            type="radio"
+                            name="discountType"
+                            value="coupon">
+
+                        <span>
+
+                            <i data-lucide="ticket-percent"></i>
+
+                            Coupon Code
+
+                        </span>
+
+                    </label>
+
+                </div>
+
+            </div>
+
+            <!-- ================= COUPON CODE ================= -->
+
+            <div
+                id="couponCodeGroup"
+                class="form-group hidden">
+
+                <label>
+
+                    Coupon Code
+
+                </label>
+
+                <input
+                    id="discountCode"
+                    type="text"
+                    placeholder="e.g WELCOME10">
+
+            </div>
+
+            <!-- ================= NAME ================= -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Discount Name
+
+                </label>
+
+                <input
+                    id="discountName"
+                    type="text"
+                    placeholder="e.g Black Friday Sale"
+                    required>
+
+            </div>
+
+            <!-- ================= APPLIES TO ================= -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Applies To
+
+                </label>
+
+                <select id="discountAppliesTo">
+
+                    <option value="all_products">
+
+                        All Products
+
+                    </option>
+
+                    <option value="category">
+
+                        Selected Category
+
+                    </option>
+
+                    <option value="product">
+
+                        Selected Product
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- CATEGORY -->
+
+            <div
+                id="discountCategoryGroup"
+                class="form-group hidden">
+
+                <label>
+
+                    Category
+
+                </label>
+
+                <select id="discountCategory">
+
+                    <option value="">
+
+                        Select Category
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- PRODUCT -->
+
+            <div
+                id="discountProductGroup"
+                class="form-group hidden">
+
+                <label>
+
+                    Product
+
+                </label>
+
+                <select id="discountProduct">
+
+                    <option value="">
+
+                        Select Product
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- ================= VALUE TYPE ================= -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Discount Value
+
+                </label>
+
+                <select id="discountValueType">
+
+                    <option value="percentage">
+
+                        Percentage (%)
+
+                    </option>
+
+                    <option value="fixed">
+
+                        Fixed Amount (₦)
+
+                    </option>
+
+                    <option value="free_shipping">
+
+                        Free Shipping
+
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- VALUE -->
+
+            <div
+                id="discountValueGroup"
+                class="form-group">
+
+                <label>
+
+                    Value
+
+                </label>
+
+                <input
+                    id="discountValue"
+                    type="number"
+                    min="0">
+
+            </div>
+
+            <!-- ================= CONDITIONS ================= -->
+
+            <div class="form-group">
+
+                <label>
+
+                    Minimum Order Amount (₦)
+
+                </label>
+
+                <input
+                    id="minimumOrder"
+                    type="number"
+                    min="0"
+                    placeholder="Optional">
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+
+                    Usage Limit
+
+                </label>
+
+                <input
+                    id="usageLimit"
+                    type="number"
+                    min="1"
+                    placeholder="Unlimited">
+
+            </div>
+
+            <!-- ================= DATES ================= -->
+
+            <div class="grid-2">
+
+                <div class="form-group">
+
+                    <label>
+
+                        Start Date
+
+                    </label>
+
+                    <input
+                        id="startDate"
+                        type="datetime-local">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+
+                        End Date
+
+                    </label>
+
+                    <input
+                        id="endDate"
+                        type="datetime-local">
+
+                </div>
+
+            </div>
+
+            <!-- ================= ACTIVE ================= -->
+
+            <label class="switch-field">
+
+                <span>
+
+                    Enable Discount
+
+                </span>
+
+                <input
+                    id="discountActive"
+                    type="checkbox"
+                    checked>
+
+            </label>
+
+            <!-- ================= ACTIONS ================= -->
+
+            <div class="modal-actions">
+
+                <button
+                    id="cancelModal"
+                    type="button"
+                    class="secondary-btn">
+
+                    Cancel
+
+                </button>
+
+                <button
+                    id="saveDiscountBtn"
+                    type="submit"
+                    class="primary-btn">
+
+                    Save Discount
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
