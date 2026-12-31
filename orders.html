@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders – CommerceOS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/layout.css">
+  <link rel="stylesheet" href="styles/utility.css">
+  <link rel="stylesheet" href="styles/orders.css">
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <link rel="icon" href="https://eynhjfvcjjkhvtvanjjs.supabase.co/storage/v1/object/public/logo-images/JVAL.jpg">
+  <script src="app/supabase.js"></script>
+  <script src="app/layout.js"></script>
+  <script src="app/utility.js"></script>
+  <script src="app/crud.js"></script>
+  <script defer src="app/orders.js"></script>
+</head>
+<body>
+  <div id="layout-container"></div>
+
+  <main class="main-content">
+    <section class="page-header">
+      <div class="left">
+        <button id="menuBtn">☰</button>
+        <div>
+          <h1>Orders</h1>
+          <p>View and manage customer orders.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <i data-lucide="shopping-bag"></i>
+        <div>
+          <h2 id="totalOrders">0</h2>
+          <p>Total Orders</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i data-lucide="clock"></i>
+        <div>
+          <h2 id="pendingOrders">0</h2>
+          <p>Pending</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i data-lucide="package"></i>
+        <div>
+          <h2 id="processingOrders">0</h2>
+          <p>Processing</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i data-lucide="truck"></i>
+        <div>
+          <h2 id="shippedOrders">0</h2>
+          <p>Shipped</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <i data-lucide="circle-check"></i>
+        <div>
+          <h2 id="deliveredOrders">0</h2>
+          <p>Delivered</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input id="searchOrder" type="text" placeholder="Search order number, customer...">
+      <select id="statusFilter">
+        <option value="">All Status</option>
+        <option value="pending">Pending</option>
+        <option value="paid">Paid</option>
+        <option value="processing">Processing</option>
+        <option value="shipped">Shipped</option>
+        <option value="delivered">Delivered</option>
+        <option value="cancelled">Cancelled</option>
+        <option value="refunded">Refunded</option>
+      </select>
+      <button id="refreshOrders" class="secondary-btn">
+        <i data-lucide="refresh-cw"></i>
+        Refresh
+      </button>
+    </section>
+
+    <section class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Customer</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="ordersTable">
+          <tr>
+            <td colspan="7" style="text-align:center;padding:40px;color:#777;">Loading orders...</td>
+          </tr>
+        </tbody>
+      </table>
+      <div id="emptyState" class="empty-state" style="display:none;">
+        <i data-lucide="shopping-bag"></i>
+        <h3>No Orders Yet</h3>
+        <p>Orders from your storefront will appear here.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="orderModal" class="modal">
+    <div class="modal-content order-detail-modal">
+      <div class="modal-header">
+        <h2 id="orderModalTitle">Order Details</h2>
+        <button type="button" id="closeOrderModal">✕</button>
+      </div>
+      <div id="orderDetailBody"></div>
+    </div>
+  </div>
+</body>
+</html>
